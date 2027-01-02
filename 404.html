@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en-GB" data-palette="powder" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page not found | Jamie Chadwick</title>
+<meta name="theme-color" content="#0b0a09">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Archivo";src:url(/assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  --ink:#0b0a09;--ink2:#141210;--ink3:#1d1a17;--bone:#f2ede5;--bone2:#e7e0d5;--stone:#9c9389;--stone2:#6f675f;
+  --acc-d:#ff5b1f;--acc-d2:#e2480f;--acc-d-rgb:255,91,31;--acc-l:#c2410c;--acc-l2:#9a3412;--acc-l-rgb:194,65,12;--magma:var(--acc-d);--magma2:var(--acc-d2);--magma-rgb:var(--acc-d-rgb);--on-magma:#0b0a09;--line:rgba(242,237,229,.14);
+  --pad:clamp(20px,4.4vw,72px);--nav:78px;
+  --ease:cubic-bezier(.16,1,.3,1);--inout:cubic-bezier(.76,0,.24,1);
+  --grade:contrast(1.05) saturate(.9) brightness(.98);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+body{background:var(--ink);color:var(--bone);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:clamp(1rem,.95rem + .25vw,1.125rem);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;text-align:left}
+::selection{background:var(--magma);color:var(--on-magma)}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--bone);color:var(--ink);padding:10px 16px}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--magma);outline-offset:3px}
+[hidden]{display:none!important}
+.d{font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:-.005em}
+.ui{font-stretch:115%;font-weight:600;font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;line-height:1.2}
+.mute{color:var(--stone)}
+.acc{color:var(--magma)}
+p{max-width:60ch}
+
+/* reveal */
+.ln{display:block;overflow:hidden;padding:.06em 0 .08em;margin:-.06em 0 -.08em}
+.ln>span{display:block;transform:translateY(108%);transition:transform 1.1s var(--ease)}
+.in .ln>span{transform:none}
+.in .ln:nth-child(2)>span{transition-delay:.08s}
+.fu{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+.in .fu{opacity:1;transform:none}
+.in .fu.d1{transition-delay:.15s}.in .fu.d2{transition-delay:.3s}.in .fu.d3{transition-delay:.45s}
+.pic{overflow:hidden;position:relative;background:var(--ink3)}
+.pic img{width:100%;height:100%;object-fit:cover;filter:var(--grade);transform:scale(1.08);transition:transform 1.8s var(--ease)}
+.in .pic img{transform:scale(1)}
+
+/* grain */
+.grain{position:fixed;inset:-10%;z-index:140;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* nav (same as the homepage) */
+.nav{position:fixed;inset:0 0 auto 0;height:var(--nav);z-index:90;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:background-color .5s ease,border-color .5s ease;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,10,9,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.mark b{font-stretch:62%;font-weight:900;font-size:1.9rem;letter-spacing:-.01em;line-height:1}
+.mark b i{font-style:normal;color:var(--magma)}
+.links{display:flex;gap:clamp(18px,2.4vw,40px);align-items:center}
+.links a{position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.links a:hover::after,.links a[aria-current]::after{transform:scaleX(1);transform-origin:left}
+.links a[aria-current]{color:var(--magma)}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .5s var(--ease),top .5s var(--ease)}
+.burger i:first-child{top:17px}.burger i:last-child{top:26px}
+.menu-open .burger i:first-child{top:21px;transform:rotate(45deg)}
+.menu-open .burger i:last-child{top:21px;transform:rotate(-45deg)}
+.sheet{position:fixed;inset:0;z-index:80;background:var(--ink);padding:calc(var(--nav) + 30px) var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--inout);visibility:hidden;overflow-y:auto}
+.menu-open .sheet{clip-path:inset(0 0 0 0);visibility:visible}
+.sheet nav a{display:block;font-size:clamp(2.6rem,14vw,6rem);border-bottom:1px solid var(--line);padding:.12em 0 .06em}
+.sheet nav a[aria-current]{color:var(--magma)}
+.sheet nav a span{display:inline-block;transform:translateY(40%);opacity:0;transition:transform .9s var(--ease),opacity .9s}
+.menu-open .sheet nav a span{transform:none;opacity:1}
+.sheet nav a:nth-child(2) span{transition-delay:.05s}.sheet nav a:nth-child(3) span{transition-delay:.1s}.sheet nav a:nth-child(4) span{transition-delay:.15s}.sheet nav a:nth-child(5) span{transition-delay:.2s}.sheet nav a:nth-child(6) span{transition-delay:.25s}.sheet nav a:nth-child(7) span{transition-delay:.3s}
+.menu-open{overflow:hidden}
+
+/* intro */
+.top{padding:calc(var(--nav) + clamp(50px,8vw,120px)) var(--pad) 0;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);column-gap:clamp(36px,6vw,100px);align-items:start}
+.top>.idx{grid-column:1/-1}
+.top .copy{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;padding-bottom:calc(1.2em + 12px)}
+.top h1{margin-top:-.06em}
+.idx{display:flex;gap:16px;align-items:center;margin-bottom:clamp(26px,3.4vw,48px)}
+.idx::after{content:"";flex:1;height:1px;background:currentColor;opacity:.16}
+h1{font-size:clamp(3.8rem,10.5vw,11rem)}
+.lede{font-size:clamp(1.1rem,1rem + .55vw,1.45rem);line-height:1.45;letter-spacing:-.01em;max-width:32ch;margin-top:clamp(26px,3vw,40px)}
+.top .pic{aspect-ratio:3/2}
+.cap{margin-top:12px}
+
+/* choice */
+.pick{padding:calc(var(--nav) + clamp(50px,7vw,110px)) var(--pad) 0}
+.pick h1{font-size:clamp(3.6rem,9vw,9.5rem);margin-bottom:clamp(28px,3.4vw,48px)}
+.pick h2{font-size:clamp(2.4rem,5vw,4.6rem);margin-bottom:clamp(26px,3vw,40px)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,24px)}
+.choice{position:relative;display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.6vw,38px);border:1px solid var(--line);background:var(--ink2);transition:border-color .4s,background .4s,color .4s;min-height:100%}
+.choice .tag{display:flex;justify-content:space-between;gap:16px;color:var(--stone)}
+.choice h3{font-size:clamp(2rem,3.6vw,3.6rem)}
+.choice p{color:var(--bone2);font-size:.98rem;max-width:44ch}
+.choice .go{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:12px}
+.choice .ring{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,border-color .3s,color .3s,transform .5s var(--ease)}
+.choice:hover{border-color:rgba(242,237,229,.4)}
+.choice:hover .ring{transform:translateY(3px)}
+.choice[aria-selected=true]{border-color:var(--magma);background:var(--magma);color:var(--on-magma)}
+.choice[aria-selected=true] .tag,.choice[aria-selected=true] p{color:var(--ink)}
+.choice[aria-selected=true] .ring{border-color:var(--ink);background:var(--ink);color:var(--magma)}
+.choice[aria-selected=true] .go b{display:none}
+.choice:not([aria-selected=true]) .go i{display:none}
+.choice .go i,.choice .go b{font-style:normal;font-weight:600}
+
+/* sign-up cards */
+.partner{display:flex;align-items:center;gap:clamp(20px,3vw,48px);flex-wrap:wrap;margin-bottom:clamp(30px,4vw,50px)}
+.partner .pl{display:flex;align-items:center;gap:18px;padding-right:clamp(20px,3vw,48px);border-right:1px solid var(--line)}
+.partner .pl img{width:clamp(170px,16vw,230px);height:auto;background:none}
+.partner .intro{color:var(--bone2);max-width:52ch;font-size:.98rem}
+@media (max-width:700px){.partner .pl{border-right:0;padding-right:0}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,24px);align-items:stretch}
+.sc{position:relative;display:flex;flex-direction:column;padding:clamp(26px,3vw,48px);border:1px solid var(--line);background:var(--ink2);overflow:hidden;scroll-margin-top:calc(var(--nav) + 20px)}
+.sc .jcs{background:none;width:min(70%,300px);height:auto;margin-bottom:clamp(26px,3vw,40px)}
+.sc .badge{height:62px;display:flex;align-items:center;margin-bottom:clamp(26px,3vw,40px);font-size:3.4rem;color:var(--ink)}
+.sc .badge span{background:var(--magma);padding:.12em .22em .02em;line-height:.9}
+.sc .tag{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:16px}
+.sc h3{font-size:clamp(2.6rem,4.4vw,4.6rem);margin-top:18px}
+.sc p{margin-top:18px;color:var(--bone2);font-size:.98rem;max-width:46ch}
+.sc .cta{margin-top:auto;padding-top:clamp(28px,3vw,40px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.facts .dlink{display:inline-block;transition:opacity .3s}.facts .dlink:hover{opacity:.7}
+.facts .dl{width:130px;height:auto;display:inline-block;background:none;vertical-align:middle}
+.sc .more{display:inline-flex;align-items:center;gap:8px;color:var(--bone);border-bottom:1px solid var(--line);margin-top:6px;transition:color .3s,border-color .3s}
+.sc .more:hover{color:var(--magma);border-color:var(--magma)}
+.sc:target{border-color:var(--magma)}
+
+/* form panel */
+.panel{padding:clamp(50px,6vw,90px) var(--pad) 0;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(36px,6vw,100px);align-items:start}
+.panel .side{position:sticky;top:calc(var(--nav) + 30px)}
+.panel .side h2{font-size:clamp(2.2rem,4vw,4rem)}
+.panel .side p{margin-top:20px;font-size:.98rem;color:var(--bone2);max-width:36ch}
+.panel .side .small{margin-top:20px}
+.jcs{width:min(100%,340px);height:auto;background:none}
+.facts{margin-top:26px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.facts div span:first-child{color:var(--stone)}
+.facts div span:last-child{text-align:right}
+
+form{border-top:1px solid var(--line);padding-top:clamp(26px,3vw,40px)}
+fieldset{border:0;min-width:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,44px)}
+.f{position:relative;margin-bottom:clamp(26px,3vw,38px)}
+.f>label,.f legend{display:block;margin-bottom:12px;color:var(--stone)}
+.f label b,.f legend b{color:var(--magma);font-weight:600}
+.f input[type=text],.f input[type=email],.f input[type=tel],.f input[type=date]{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(242,237,229,.32);border-radius:0;padding:6px 0 12px;font-size:clamp(1.05rem,1rem + .4vw,1.35rem);font-weight:400;letter-spacing:-.005em;transition:border-color .35s;-webkit-appearance:none;appearance:none;min-height:44px}
+.f input[type=date]{color-scheme:dark}
+.f ::placeholder{color:var(--stone2)}
+.f input:hover{border-color:rgba(242,237,229,.6)}
+.f input:focus{outline:0;border-color:var(--magma)}
+.f .bar{position:absolute;left:0;right:0;height:2px;background:var(--magma);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease);margin-top:-1px}
+.f input:focus + .bar{transform:scaleX(1)}
+.f.bad input{border-color:var(--magma)}
+.f .err{display:none;margin-top:8px;color:var(--magma);font-size:.85rem}
+.f.bad .err{display:block}
+.hint{margin-top:8px;font-size:.82rem;color:var(--stone2)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{margin:0;color:var(--bone);cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:999px;transition:background .3s,border-color .3s,color .3s;font-size:.98rem}
+.chips label:hover span{border-color:rgba(242,237,229,.5)}
+.chips input:checked + span{background:var(--magma);border-color:var(--magma);color:var(--on-magma)}
+.chips input:focus-visible + span{outline:2px solid var(--magma);outline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.send{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(20px,3vw,36px)}
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 28px;border:1px solid var(--magma);background:var(--magma);color:var(--on-magma);overflow:hidden;isolation:isolate;transition:color .4s var(--ease),opacity .3s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--bone);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.btn:hover::before{transform:scaleY(1)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.small{font-size:.82rem;max-width:52ch;color:var(--stone)}
+.status{margin-top:18px;color:var(--magma);font-size:.95rem;min-height:1.5em}
+
+/* thank you */
+.thanks{border-top:1px solid var(--line);padding-top:clamp(26px,3vw,40px)}
+.thanks .d{font-size:clamp(3rem,7vw,7rem)}
+.thanks p{margin-top:24px;font-size:clamp(1.05rem,1rem + .4vw,1.3rem);max-width:36ch}
+.thanks .again{margin-top:34px;display:inline-flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:4px}
+.thanks .again:hover{border-color:var(--magma);color:var(--magma)}
+
+footer{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:30px var(--pad) calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);margin-top:clamp(90px,10vw,160px)}
+footer a{color:var(--bone);border-bottom:1px solid var(--line)}
+footer a:hover{border-color:var(--magma)}
+
+@media (max-width:900px){
+  :root{--nav:64px}
+  .top{row-gap:clamp(36px,6vw,60px)}.top .copy{padding-bottom:0}
+  .links{display:none}.burger{display:block}
+  .top,.panel{grid-template-columns:1fr}
+  .panel .side{position:relative;top:0}
+  .choices,.cards{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .row{grid-template-columns:1fr}
+  .chips span{min-height:42px;padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .grain{animation:none}
+  .ln>span,.fu,.pic img{transform:none!important;opacity:1!important;transition:none!important}
+}
+.mark .sig{height:50px;width:auto;color:var(--bone);overflow:visible}@media (max-width:900px){.mark .sig{height:44px}}
+/* Slash logo (3 Dec 2026) */
+:root{--pp-mk:var(--acc-d)}
+header .mark.pp-mark{display:flex;align-items:center;gap:14px;color:var(--bone);text-decoration:none}
+header .mark.pp-mark .pp-sym{height:40px;width:auto;display:block;color:var(--pp-mk);overflow:visible}
+header .mark.pp-mark .pp-name{font-family:Archivo,sans-serif;font-weight:500;font-stretch:125%;letter-spacing:.3em;font-size:13px;line-height:1;white-space:nowrap}
+@media (max-width:900px){header .mark.pp-mark .pp-sym{height:34px}header .mark.pp-mark .pp-name{font-size:11px;letter-spacing:.24em}}
+@media (max-width:420px){header .mark.pp-mark .pp-name{font-size:10px;letter-spacing:.18em}}
+#pp-sign{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(18px,2.4vw,30px);margin:clamp(30px,5vw,70px) 0 clamp(36px,5vw,70px);color:var(--bone)}
+#pp-sign .pp-sym{height:clamp(110px,14vw,190px);width:auto;display:block;color:var(--pp-mk);overflow:visible}
+#pp-sign .pp-name{font-family:Archivo,sans-serif;font-weight:500;font-stretch:125%;letter-spacing:.3em;font-size:clamp(15px,1.8vw,26px);line-height:1;white-space:nowrap}
+.pp-sfg{fill:none;stroke:currentColor}
+@media (min-width:901px) and (max-width:1279px){header .mark.pp-mark .pp-name{display:none}}
+</style>
+<noscript><style>.fu{opacity:1!important;transform:none!important}.ln>span{transform:none!important}</style></noscript>
+<script>/* V3 colour: powder blue on the light background (3 Dec; was bright blue from 5 Nov); switcher removed */document.documentElement.setAttribute('data-palette','powder');document.documentElement.setAttribute('data-theme','light');</script>
+<style>
+/* V3 colour preview (4 Nov 2026, Fate feedback). Once Fate choose: set --magma/--magma2/--magma-rgb in :root and delete this block, the head script and the .palx switcher. */
+/* Each colour has two shades, both checked for contrast (WCAG AA 4.5:1 for normal text):
+   -d = on black/dark photos (dark text on filled buttons), -l = on cream/light sections (cream text on filled buttons). */
+html[data-palette="blue"]{--acc-d:#4d86ff;--acc-d2:#2f6bff;--acc-d-rgb:77,134,255;--acc-l:#2f62e8;--acc-l2:#1f4fc4;--acc-l-rgb:47,98,232}
+html[data-palette="powder"]{--acc-d:#7fa3d1;--acc-d2:#6b90c1;--acc-d-rgb:127,163,209;--acc-l:#7fa3d1;--acc-l2:#6b90c1;--acc-l-rgb:127,163,209}
+html[data-palette="powder"][data-theme="light"]{--on-magma:#13243a;--pp-tx:#456c9c}
+html[data-palette="powder"][data-theme="light"] :is(.light,.contact){--pp-tx:var(--magma)}
+html[data-palette="powder"][data-theme="light"] :is(.acc,.mark b i,.quote .w.m,.cgrid a.big:hover,.fx-lead,.fx-count .d,.fx-card h3 em,.fx-card.lit .fx-yr,.fx-card:hover .fx-yr,.vs .tx h3 em,.links a[aria-current],.sheet nav a[aria-current],.sc .more:hover,.f label b,.f legend b){color:var(--pp-tx)}
+html[data-palette="pastel"]{--acc-d:#9cc0ec;--acc-d2:#7ea6db;--acc-d-rgb:156,192,236;--acc-l:#3d6fa8;--acc-l2:#2f5a8c;--acc-l-rgb:61,111,168}
+html[data-palette="jc"]{--acc-d:#59c0c7;--acc-d2:#43a8af;--acc-d-rgb:89,192,199;--acc-l:#227a80;--acc-l2:#1a6267;--acc-l-rgb:34,122,128}
+html[data-palette="green"]{--acc-d:#2e9a63;--acc-d2:#22804f;--acc-d-rgb:46,154,99;--acc-l:#004225;--acc-l2:#00331d;--acc-l-rgb:0,66,37}
+/* light sections (bone backgrounds) always use the light-surface shade */
+.light{--magma:var(--acc-l);--magma2:var(--acc-l2);--magma-rgb:var(--acc-l-rgb);--on-magma:#f6f2ed}
+.sig [fill="#ff5b1f"]{fill:var(--magma)}
+
+/* V3 light preview (?theme=light): soft pastel backgrounds and dark type for the reading sections.
+   Photo-led parts (opening film, partner spreads, films, contact, pop-ups) keep the dark tokens so text over photos stays readable. */
+html[data-theme="light"]{--magma:var(--acc-l);--magma2:var(--acc-l2);--magma-rgb:var(--acc-l-rgb);--on-magma:#f6f2ed;--ink:#f6f2ed;--ink2:#efe9e2;--ink3:#e4ddd4;--bone:#191613;--bone2:#2c2824;--stone:#6f675f;--stone2:#8a8178;--line:rgba(25,22,19,.13);--line-d:rgba(25,22,19,.13)}
+html[data-theme="light"] .light{--bone:#e8eef3;--ink:#191613;--stone2:#566069}
+html[data-theme="light"] .contact{background:#0b0a09}
+html[data-theme="light"] .hero,html[data-theme="light"] .spread,html[data-theme="light"] .contact,html[data-theme="light"] .film,html[data-theme="light"] .yt-pic,
+html[data-theme="light"] .modal,html[data-theme="light"] .lb,html[data-theme="light"] .ytm,html[data-theme="light"] .sheet,html[data-theme="light"] .palx{
+  --ink:#0b0a09;--ink2:#141210;--ink3:#1d1a17;--bone:#f2ede5;--bone2:#e7e0d5;--stone:#9c9389;--stone2:#6f675f;--line:rgba(242,237,229,.14);--line-d:rgba(11,10,9,.14);--magma:var(--acc-d);--magma2:var(--acc-d2);--magma-rgb:var(--acc-d-rgb);--on-magma:#0b0a09;color:var(--bone)}
+html[data-theme="light"] .nav.solid{background:rgba(246,242,237,.9)}
+html[data-theme="light"] .grain{opacity:.035}
+.palx .thm{width:auto;height:22px;border-radius:999px;padding:0 9px;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#f2ede5;display:flex;align-items:center;margin-left:4px;text-decoration:none;box-shadow:0 0 0 1px rgba(242,237,229,.3);border:0}
+.palx .thm[aria-current="true"]{background:#f2ede5;color:#0b0a09}
+@media (max-width:600px){.palx .thm{margin:4px 0 0;padding:0 6px;font-size:.5rem}}
+.palx{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:120;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;background:rgba(11,10,9,.82);border:1px solid rgba(242,237,229,.14);border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:Archivo,Arial,sans-serif}
+.palx span{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;font-weight:600;color:#9c9389;margin-right:2px}
+.palx a{width:22px;height:22px;border-radius:50%;display:block;border:2px solid #0b0a09;box-shadow:0 0 0 1px rgba(242,237,229,.3)}
+.palx a[aria-current="true"]{box-shadow:0 0 0 2px #f2ede5}
+@media (max-width:600px){.palx{left:auto;right:8px;bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column;padding:8px 6px}.palx span{display:none}}
+</style>
+<style id="menu-nav">/* 4 Dec QA: with the menu open, the header always sits clear over the black sheet in cream (was a cream bar when opened mid-page, and dark-on-black on /race) */html[data-theme="light"].menu-open .nav,html[data-theme="light"] .menu-open .nav{background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;--ink:#0b0a09;--bone:#f2ede5;--line:rgba(242,237,229,.14);--magma:var(--acc-d);color:var(--bone)}html[data-theme="light"] .sheet nav a[aria-current]{color:var(--acc-d)}</style>
+<style id="no-copy">/* 7 Dec (Marcus): no text highlighting, no dragging or saving photos and films, incl. long-press on phones. Form fields stay usable. */html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img,video,picture,canvas,svg{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
+<style id="no-copy-2">/* 7 Dec (Marcus: could still highlight): every element, and no visible highlight even if a browser starts one */*,*::before,*::after{-webkit-user-select:none;user-select:none}::selection{background:transparent;color:inherit}::-moz-selection{background:transparent;color:inherit}input,textarea,select,[contenteditable],input *,textarea *{-webkit-user-select:text;user-select:text}input::selection,textarea::selection{background:var(--magma);color:var(--on-magma)}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="/" class="mark pp-mark" aria-label="Jamie Chadwick, home"><svg class="pp-sym" viewBox="-30 10 290 230" aria-hidden="true" focusable="false"><mask id="ppk-h" maskUnits="userSpaceOnUse" x="-40" y="-20" width="340" height="280"><rect x="-40" y="-20" width="340" height="280" fill="#fff"/><path d="M168 -10 L44 250" stroke="#000" stroke-width="10"/></mask><g mask="url(#ppk-h)"><g transform="translate(120 120) skewX(-14) translate(-120 -120)"><g class="pp-sfg" stroke-width="36"><path d="M214 54 H144 A40 40 0 0 0 104 94 V154 A40 40 0 0 0 144 194 H214"/><path d="M104 150 V154 A40 40 0 0 1 24 154 V124"/></g></g></g></svg><span class="pp-name">JAMIE CHADWICK</span></a>
+  <nav class="links ui" aria-label="Main">
+    <a href="/#firsts">Racing records</a>
+    <a href="/#partners">Partners</a>
+    <a href="/#on-air">On air</a>
+    <a href="/#next">Next generation</a>
+    <a href="/#films">Films</a>
+    <a href="/race">Sign up</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+</header>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <nav class="d" aria-label="Mobile">
+    <a href="/#firsts"><span>Racing records</span></a>
+    <a href="/#partners"><span>Partners</span></a>
+    <a href="/#on-air"><span>On air</span></a>
+    <a href="/#next"><span>Next gen</span></a>
+    <a href="/#films"><span>Films</span></a>
+    <a href="/race"><span>Sign up</span></a>
+    <a href="/#contact"><span>Contact</span></a>
+  </nav>
+  <div class="ui mute" style="margin-top:30px">Represented by <a href="https://www.fatesportsgroup.com" style="color:var(--bone)">Fate Sports Group</a></div>
+</div>
+
+<main id="main">
+  <section class="pick" aria-label="Page not found">
+    <div class="idx ui mute fu"><span>404</span></div>
+    <h1 class="d"><span class="ln"><span>Page</span></span><span class="ln"><span class="acc">not found</span></span></h1>
+    <p class="fu d1" style="font-size:clamp(1.05rem,1rem + .4vw,1.3rem);max-width:40ch;color:var(--bone2)">This page isn't on Jamie's site. It may have moved when the site was rebuilt.</p>
+    <div class="fu d2" style="margin-top:clamp(30px,4vw,50px);display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px">
+      <a class="btn ui" href="/">Go to the home page <svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11h13M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <a class="ui" href="/#contact" style="border-bottom:1px solid var(--line);padding-bottom:4px">Contact</a>
+    </div>
+  </section>
+
+  <footer class="ui mute">
+    <span>© <span id="yr">2026</span> Jamie Chadwick</span>
+    <span>Represented by <a href="https://www.fatesportsgroup.com" target="_blank" rel="noopener">Fate Sports Group</a></span>
+    <span>Designed and built by <a href="https://onthegroundproductions.com" target="_blank" rel="noopener">On&nbsp;the&nbsp;Ground</a></span>
+  </footer>
+</main>
+
+<script>
+(()=>{
+  const root=document.documentElement, nav=document.getElementById('nav'), main=document.getElementById('main');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>main.classList.add('in')));
+  const onS=()=>nav.classList.toggle('solid',scrollY>20); addEventListener('scroll',onS,{passive:true}); onS();
+
+  // mobile menu
+  const b=document.getElementById('burger'), sh=document.getElementById('sheet');
+  const setM=o=>{root.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');sh.setAttribute('aria-hidden',!o)};
+  b.addEventListener('click',()=>setM(!root.classList.contains('menu-open')));
+  sh.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
+
+})();
+</script>
+<script>/* no right-click, drag or long-press save on photos and films; no text selection (7 Dec, Marcus) */(()=>{const media="img,video,picture,figure,canvas,svg,.pic,.spread,.film,.fan,[data-rimg]",field="input,textarea,select,[contenteditable]";const t=e=>e.target&&e.target.closest?e.target:null;addEventListener("contextmenu",e=>{const x=t(e);if(x&&!x.closest(field)&&(x.closest(media)||!x.closest("a")))e.preventDefault()},true);addEventListener("dragstart",e=>{const x=t(e);if(x&&!x.closest(field))e.preventDefault()},true);addEventListener("selectstart",e=>{const x=t(e);if(!x||!x.closest(field))e.preventDefault()},true);addEventListener("copy",e=>{const x=t(e);if(!x||!x.closest(field))e.preventDefault()},true);})();</script>
+<script id="no-copy-js">/* clear any selection outside form fields (7 Dec) */(()=>{const field="input,textarea,select,[contenteditable]";document.addEventListener("selectionchange",()=>{const s=getSelection();if(!s||s.isCollapsed)return;const a=document.activeElement;if(a&&a.closest&&a.closest(field))return;s.removeAllRanges()});addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&(e.key==="a"||e.key==="A"||e.key==="c"||e.key==="C")){const a=document.activeElement;if(!(a&&a.closest&&a.closest(field)))e.preventDefault()}},true);})();</script>
+</body>
+</html>
